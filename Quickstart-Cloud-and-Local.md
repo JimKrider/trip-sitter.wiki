@@ -1,6 +1,8 @@
 # Quickstart: Cloud Remote Projects & Local Installs
 
-Trip Sitter uses a **dual-manifest layout** (`plugin.json` + `.agents/skills.json` + `.agents/agents.json`) so the exact same GitHub repository works in both Cloud Remote Projects and local workstations without duplicating files.
+**Prerequisites**: `Python 3.9+` and `git` (zero third-party Python packages).
+
+Trip Sitter ships a **multi-surface manifest layout** (`plugin.json` + `.agents/skills.json` + `.agents/agents.json` + `gemini-extension.json` + `gemini-sync/`) so the same repository works across Antigravity Cloud, local workstations, Gemini CLI, and Gemini Web/Gems without duplicating rules.
 
 ## 1. Antigravity Cloud / Remote Projects
 
@@ -9,9 +11,9 @@ Trip Sitter uses a **dual-manifest layout** (`plugin.json` + `.agents/skills.jso
 3. Attach **`JimKrider/trip-sitter`** alongside your working repository.
 4. Start a new remote conversation — all 7 `/trip-*` commands and 8 subagents auto-discover immediately.
 
-*(In Antigravity CLI with `--remote-agent`, run `/projects` -> select project -> **Edit** -> **GitHub** -> add `JimKrider/trip-sitter` -> `Ctrl+S`.)*
+*(In the Antigravity CLI `agy --remote-agent`, run `/projects` -> select project -> **Edit** -> **GitHub** -> add `JimKrider/trip-sitter` -> `Ctrl+S`.)*
 
-## 2. Local Antigravity CLI & App
+## 2. Local Antigravity CLI (`agy`) & App
 
 ```bash
 agy plugin install https://github.com/JimKrider/trip-sitter
@@ -21,8 +23,11 @@ Or clone and symlink locally for active plugin development:
 
 ```bash
 git clone https://github.com/JimKrider/trip-sitter.git
+mkdir -p ~/.gemini/config/plugins
 ln -s "$(pwd)/trip-sitter" ~/.gemini/config/plugins/trip-sitter
 ```
+
+*(When invoking scripts directly from an external working repository, run `python3 ~/.gemini/config/plugins/trip-sitter/scripts/grounding_check.py --audit-doc <doc>` — `--repo-root` automatically defaults to your current working directory.)*
 
 ## 3. Excluding Untracked Runtime Files (`.tripsitterignore`)
 
@@ -36,11 +41,18 @@ tmp/*.json
 
 Alternatively, pass repeatable `--ignore-glob "<pattern>"` flags directly to `scripts/grounding_check.py --audit-doc`.
 
-## 4. Recommended Workflow Sequence
+## 4. Recommended Workflow Sequence (All 7 Commands)
 
-1. `/trip-brief` — Stress-test a raw idea (`QUANT`, `OPS`, `DOCS`, `PARADOX`) -> `concepts_brief.md`
-2. `/trip-draft` — Draft a standards-compliant spec -> `design_spec.md`
-3. `/trip-check design_spec.md` — Run Key 1 + 5 blind channels (`quick`, `full`, `quorum`, or `--only quant,proof`) -> `trip_check_report.md`
-4. `/trip-resolve` — Remediate blockers and seal a SHA-256 block into `GROUNDING_LEDGER.md`
-5. `/trip-build` — Execute the approved plan in `0%` file-overlap isolated Git worktrees
-6. `/trip-drift` — Audit checked-in docs and manifests against live code
+1. `/trip-map` — Generate contract-focused directory `README.md` blueprints for undocumented codebases
+2. `/trip-brief` — Stress-test a raw idea (`QUANT`, `OPS`, `DOCS`, plus `PARADOX` TRIZ contradiction solver) -> `concepts_brief.md`
+3. `/trip-draft` — Draft a standards-compliant spec -> `design_spec.md`
+4. `/trip-check design_spec.md` — Run Key 1 + 5 blind channels (`quick`, `full`, `quorum`, `--only quant,proof`, `--standard <path>`) -> `trip_check_report.md`
+5. `/trip-resolve` — Remediate blockers and seal a SHA-256 block into `GROUNDING_LEDGER.md`
+6. `/trip-build` — Execute the approved plan in `0%` file-overlap isolated Git worktrees
+7. `/trip-drift` — Audit checked-in docs and manifests against live code
+
+## Next Steps
+
+- [Gemini Sync & Gemini CLI](Gemini-Sync-and-CLI) — Install in Gemini CLI or upload `gemini-sync/` to Gemini Gems / NotebookLM
+- [Telemetry & Sheet Linking](Telemetry-and-Sheet-Linking) — Stream runs and evals into your Google Sheet from any surface
+- [Calibration & Evals](Calibration-and-Evals) — Score recall and false discovery rate on `evals/planted_hallucinations.json`

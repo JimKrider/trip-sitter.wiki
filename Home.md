@@ -17,4 +17,4 @@ Welcome to the **Trip Sitter** wiki — the operational handbook for running Two
 | **Key 1** | `scripts/grounding_check.py` (zero-dependency Python) | Non-zero exit blocks approval regardless of LLM prose. |
 | **Key 2** | `trip-sitter` + 5 blind zero-history channels (`QUANT`, `PROOF`, `DOCS`, `OPS`, `SYNC`) | Any `BLOCKER` or required `NOT_RUN` channel blocks approval. |
 
-Only when **Key 1 = GO** and **Key 2 = ALL CHANNELS GO** does Trip Sitter emit `GROUNDED -- TWO-KEY GO` and clear `/trip-build` for `0%` file-overlap isolated Git worktree execution.
+Only when **Key 1 = GO** and **Key 2 = ALL CHANNELS GO** (`0` Blockers, `0` Majors, `0` required `NOT_RUN`) does Trip Sitter emit `GROUNDED -- TWO-KEY GO` and clear `/trip-build` for `0%` file-overlap isolated Git worktree execution. Runs with `Key 1 = GO`, `0` Blockers, and `>= 1` Majors emit `DRIFTING -- REVISE`; any Key 1 failure, `>= 1` Blocker, or required `NOT_RUN` emits `HALLUCINATING -- NO-GO`.
