@@ -7,6 +7,18 @@ Trip Sitter ships with **zero hardcoded spreadsheet or webhook IDs** and **zero 
 - `Python 3.9+` and `git` (zero third-party Python packages required).
 - For Google Sheets syncing, choose **one** of the 3 supported transports below (if none is configured, Trip Sitter still logs locally to `.tripsitter/runs.jsonl` and `.tripsitter/evals.jsonl` with zero errors).
 
+## Quickest Way: Let Your Agent Build & Link the Sheet
+
+Paste this into any coding agent (Antigravity, Gemini CLI, Claude Code, Cursor):
+
+```text
+Read https://github.com/JimKrider/trip-sitter/blob/main/scripts/telemetry_ledger.py and scripts/trip_sitter_sheet_webhook.gs, then set up my 4-tab Trip Sitter audit & eval Google Sheet end-to-end:
+1. Ask me whether I want to link via Universal Apps Script Webhook (recommended), Google Sheets REST v4 (TRIP_SITTER_GOOGLE_TOKEN / gcloud ADC), or Antigravity gsheets plugin.
+2. Add .tripsitter/ and .tripsitter.json to .gitignore.
+3. Link and bootstrap all 4 tabs (00_Summary_Dashboard, Trip_Sitter_Runs, Channel_Breakdown, Eval_Calibration) with --bootstrap-tabs.
+4. Stream one verification eval row with --append-eval --report-file examples/sample_trip_check_report.md and confirm SYNCED via redacted --show-config and --summary.
+```
+
 ---
 
 ## 1. Choose Your Sync Transport

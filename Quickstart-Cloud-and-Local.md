@@ -4,6 +4,25 @@
 
 Trip Sitter ships a **multi-surface manifest layout** (`plugin.json` + `.agents/skills.json` + `.agents/agents.json` + `gemini-extension.json` + `gemini-sync/`) so the same repository works across Antigravity Cloud, local workstations, Gemini CLI, and Gemini Web/Gems without duplicating rules.
 
+## 0. One-Prompt Agent Setup (Fastest Path)
+
+Paste this prompt into **Antigravity, Gemini CLI, Claude Code, Cursor, or any coding agent** to install Trip Sitter, configure `.gitignore` / `.tripsitterignore`, bootstrap your 4-tab Google Sheet, and verify end-to-end eval streaming automatically:
+
+```text
+Set up Trip Sitter (https://github.com/JimKrider/trip-sitter) for my workspace and connect my audit & eval telemetry spreadsheet.
+
+Before running commands, ask me only for anything not yet specified:
+1. Which surface(s) I want configured: Antigravity (local or Cloud Remote Project), Gemini CLI, or Gemini Web / Gems / NotebookLM.
+2. My preferred Google Sheet sync transport: Universal Apps Script Webhook (scripts/trip_sitter_sheet_webhook.gs, recommended), Google Sheets REST v4 (TRIP_SITTER_GOOGLE_TOKEN or gcloud ADC), Antigravity gsheets plugin, or local JSONL only.
+
+Then:
+1. Install or attach JimKrider/trip-sitter for my chosen surface.
+2. Ensure .tripsitter/, .tripsitter.json, trip_check_report.md, trip_drift_report.md, and concepts_brief.md are in .gitignore.
+3. If using Apps Script Webhook, give me scripts/trip_sitter_sheet_webhook.gs to deploy as a Web App and wait for my https://script.google.com/macros/s/.../exec URL.
+4. Run telemetry_ledger.py with --link-webhook "<URL>" (or --link-sheet "<URL>") --scope global --bootstrap-tabs to create 00_Summary_Dashboard, Trip_Sitter_Runs, Channel_Breakdown, and Eval_Calibration.
+5. Verify with grounding_check.py --strict, telemetry_ledger.py --score-eval, and one --append-eval test row against examples/sample_trip_check_report.md, then print redacted --show-config and --summary.
+```
+
 ## 1. Antigravity Cloud / Remote Projects
 
 1. Open your Remote Project in the Antigravity App or at `antigravity.google.com`.
