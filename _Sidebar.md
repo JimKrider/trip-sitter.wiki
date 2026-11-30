@@ -4,6 +4,7 @@
 - [Quickstart: Cloud & Local](Quickstart-Cloud-and-Local)
 - [Writing Domain Packs](Writing-Domain-Packs)
 - [Calibration & Evals](Calibration-and-Evals)
+- [Telemetry & Sheet Linking](Telemetry-and-Sheet-Linking)
 
 ---
 

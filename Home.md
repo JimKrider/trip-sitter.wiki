@@ -7,6 +7,7 @@ Welcome to the **Trip Sitter** wiki — the operational handbook for running Two
 - **[Quickstart: Cloud & Local](Quickstart-Cloud-and-Local)** — Attach `JimKrider/trip-sitter` to Antigravity Cloud Remote Projects, install locally via `agy plugin install`, and configure `.tripsitterignore`.
 - **[Writing Optional Domain Packs](Writing-Domain-Packs)** — Extend the universal 5-channel core (`QUANT`, `PROOF`, `DOCS`, `OPS`, `SYNC`) with domain-specific standards under `resources/standards/packs/`.
 - **[Calibration & Planted-Hallucination Evals](Calibration-and-Evals)** — Measure Key 1 + Key 2 recall and false-positive rates, and promote recurring LLM catches into deterministic Python checks.
+- **[Optional Telemetry & Sheet Linking](Telemetry-and-Sheet-Linking)** — Link your own Google Sheet URL (global or per-repo, zero hardcoded IDs) to track `/trip-check` verdicts, pass rates, and per-channel catches.
 
 ## Core Two-Key Contract
 
