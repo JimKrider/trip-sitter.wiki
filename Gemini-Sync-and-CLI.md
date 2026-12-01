@@ -35,10 +35,10 @@ If any upstream `.md` file changed on GitHub `main`, `--check-remote` prints `SY
 
 Trip Sitter ships native Gemini CLI extension files at the repository root:
 
-- `gemini-extension.json` — Extension manifest pointing to `GEMINI.md`
-- `GEMINI.md` — Compact persistent Two-Key Grounding context
-- `skills/` — Progressive on-demand skills (`SKILL.md`)
-- `commands/*.toml` — Native `/trip-check`, `/trip-brief`, `/trip-draft`, `/trip-resolve`, `/trip-build`, `/trip-drift`, and `/trip-map` slash commands
+- `gemini-extension.json` — Extension manifest (`v0.3.0`) pointing to `GEMINI.md`
+- `GEMINI.md` — Compact persistent Two-Key Grounding + Key 1 AST categorization context
+- `skills/` — Progressive on-demand skills (`SKILL.md <= 8,192 B`)
+- `commands/*.toml` — Native `/trip-check`, `/trip-brief`, `/trip-draft`, `/trip-resolve`, `/trip-build`, `/trip-drift`, and `/trip-map` slash commands (with automatic telemetry logging via `--log-run` / `telemetry_ledger.py`)
 
 ```bash
 # Install directly from GitHub:
@@ -52,7 +52,7 @@ gemini extensions update trip-sitter
 
 ## 3. Contributor Workflow (Zero-Drift CI Enforcement)
 
-Whenever you edit any file under `agents/`, `skills/`, `resources/standards/`, `docs/ARCHITECTURE.md`, or `GEMINI.md`, regenerate and verify `gemini-sync/` before opening a PR:
+Whenever you edit any file under `agents/`, `skills/`, `resources/standards/`, `docs/ARCHITECTURE.md`, or `GEMINI.md`, regenerate and verify `.agents/skills/` and `gemini-sync/` before opening a PR:
 
 ```bash
 python3 scripts/sync_gemini_bundle.py --build --verify

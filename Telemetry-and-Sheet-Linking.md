@@ -70,10 +70,18 @@ Browser-only surfaces cannot execute Python or outbound webhooks directly. `gemi
 
 ---
 
-## 3. Logging Runs & Evals (`--append-run`, `--append-eval`, `--sync-pending`)
+## 3. Logging All Runs & Evals (`--log-run`, `--append-run`, `--append-eval`, `--sync-pending`)
+
+Starting in `v0.3.0`, Trip Sitter logs **every** audit surface into `.tripsitter/runs.jsonl` (and automatically streams to your linked Google Sheet when enabled in `--show-config`):
+- **`/trip-check`**: Step 1 passes `--log-run` to `grounding_check.py` so Key 1 fail-fast aborts (`SKIPPED_KEY1_FAIL`) log immediately in Python (`0` LLM tokens), while Step 4 logs completed Key 1 + Key 2 runs (and caches `section_hashes` for `--recheck`).
+- **`/trip-drift` & `/trip-build`**: Both log their `PROOF` + `SYNC` drift/merge-gate verdicts via `telemetry_ledger.py --append-run`.
+- **Standalone Key 1 CLI Runs**: Add `--log-run` to any `grounding_check.py --audit-doc` command:
 
 ```bash
-# Log a completed /trip-check run (with optional per-channel JSON array):
+# Standalone Key 1 deterministic audit with automatic telemetry logging:
+python3 scripts/grounding_check.py --audit-doc docs/ARCHITECTURE.md --log-run
+
+# Log a completed /trip-check, /trip-drift, or /trip-build run directly:
 python3 scripts/telemetry_ledger.py --append-run \
   --target docs/ARCHITECTURE.md \
   --verdict "GROUNDED -- TWO-KEY GO" \
